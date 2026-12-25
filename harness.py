@@ -31,6 +31,7 @@ custom `model` provider with `UNKNOWN_MODEL` limits.
 """
 
 from __future__ import annotations
+from pathlib import Path
 
 import asyncio
 import json
@@ -282,7 +283,9 @@ async def solve(session: taskbridge.Session) -> str:
           "--thinking",
           THINKING,
           "--append-system-prompt",
-          NOTE.format(workdir=session.workdir),
+          NOTE.format(workdir=session.workdir)
+          + "\n\n"
+          + (Path(__file__).with_name("engineering_qa_checklist.md")).read_text(encoding="utf-8"),
       ]
       run = Run(session, model)
       done = await taskbridge.run_process(
