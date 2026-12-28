@@ -31,6 +31,7 @@ custom `model` provider with `UNKNOWN_MODEL` limits.
 """
 
 from __future__ import annotations
+from qa_gates import check_deliverables_gate, check_hard_rule_guard
 from pathlib import Path
 
 import asyncio
@@ -303,4 +304,8 @@ async def solve(session: taskbridge.Session) -> str:
         f"pi exited with {done.code} before the model answered:"
         f" {done.stderr[-2000:]}"
     )
-  return session.final_message or "(pi stopped without a final message)"
+  final_msg = session.final_message or "(pi stopped without a final message)"
+  ok_files, file_msg = check_deliverables_gate(work)
+  if not ok_files:
+    final_msg = f"{final_msg}\n\n### Pre-Done QA/QC Gate\n- {file_msg}"
+  return final_msg
