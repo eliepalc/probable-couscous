@@ -27,3 +27,23 @@ A working entry for the Physical-Engineering’s Last Exam harness competition: 
 | `package.json`, `package-lock.json` | Pi 1.1.0 and every package it uses, pinned. To upgrade, edit `package.json`, run `npm install --package-lock-only`, commit both |
 | `artifacts/` | The dev-set artifacts the portal grades, one folder per dev task |
 | `AGENTS.md` | The full rules, for a coding agent working on your entry |
+
+## Acknowledgements & References
+
+This harness was developed and evaluated using the **Physical-Engineering's Last Exam (PLE)** benchmark (`han2026ple`), the official competition starter template, and the public dev-set validation kit (`kit check` / `kit artifacts`). All domain-specific ALC (Autoclaved Lightweight Concrete) dry rocking-wall rules encoded in `engineering_qa_checklist.md` and `unit_check_rules.py` are informed by Japanese structural design standards for ALC panels (JIS A 5416, *ALC Panel Structural Design Guidelines*, and *JASS 21*)[cite: 3, 6].
+
+If you use the PLE benchmark, please cite the original paper:
+
+```bibtex
+@misc{han2026ple,
+  title         = {{PLE}: Physical-Engineering's Last Exam},
+  author        = {Rujun Han and Yufan Zhuang and Arijit Ray and Han Yu and
+                   Zhongying CuiZhu and George Lee and Yifei Ming and Binz Roy and
+                   Varun Sakalkar and Vishy Tirumalashetty and Burak Gokturk and
+                   Tomas Pfister and Chen-Yu Lee},
+  year          = {2026},
+  eprint        = {2610.30537},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {[https://arxiv.org/abs/2610.30537](https://arxiv.org/abs/2610.30537)}
+}
